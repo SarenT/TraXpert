@@ -2,8 +2,8 @@ facet_control_UI = function(id, textFaceChoices){
 	ns = NS(id)
 	
 	bsCollapsePanel("Facets", 
-		tipify(selectInput(ns("row"), "Facet Row", choices = list()), toolTips$facet_row_In, placement = "top"),
-		tipify(selectInput(ns("col"), "Facet Column", choices = list()), toolTips$facet_col_In, placement = "top"),
+		tipify(selectInput(ns("row"), "Facet Horizontal", choices = list()), toolTips$facet_row_In, placement = "top"),
+		tipify(selectInput(ns("col"), "Facet Vertical", choices = list()), toolTips$facet_col_In, placement = "top"),
 		selectInput(ns("label_face"), "Facet Label Style", choices = textFaceChoices),
 		conditionalPanel("(input.row == \"NULL\") != (input.col == \"NULL\")", ns = ns, 
 						 checkboxInput(ns("wrap"), "Wrap Facets", value = TRUE)),
