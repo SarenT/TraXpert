@@ -50,7 +50,7 @@ You need to know about R and RStudio<br>
 2. Download this repository in a Zip file
 3. Extract the contents of the Zip file
 4. On Linux: Install all system dependencies: `libpq-dev` and `libudunits2-dev` (on Windows and Mac this may not be required)
-5. Install all of the R packages: `xml2`, `ggplot2`, `magrittr`, `dplyr`, `ggpubr`, `RColorBrewer`, `udunits2`, `sticky`, `shiny`, `sortable`, `colourpicker`, `DT`, `svglite`, `readxl`, `colorspace`, `smoother`, `shinyBS`, `car`, `latex2exp`, `shinyjs`, `htmlwidgets`, `shinyWidgets`, `dplyr`, `tidyr`, `purrr`, `rlang`, `viridisLite`, `e1071`, `circular`, `stringr`, `ggiraphExtra`
+5. Install all of the R packages: `xml2`, `ggplot2`, `magrittr`, `dplyr`, `ggpubr`, `RColorBrewer`, `udunits2`, `sticky`, `shiny`, `sortable`, `colourpicker`, `DT`, `svglite`, `readxl`, `colorspace`, `shinyBS`, `car`, `latex2exp`, `shinyjs`, `htmlwidgets`, `shinyWidgets`, `dplyr`, `tidyr`, `purrr`, `rlang`, `viridisLite`, `e1071`, `circular`, `stringr`, `ggiraphExtra`
 6. Open `server.R` and `ui.R` in RStudio and use the `Run App` button.
 
 ## Usage

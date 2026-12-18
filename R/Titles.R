@@ -61,7 +61,7 @@ titles_server = function(id){
 		return(list(
 			title = title,
 			subtitle = subtitle,
-			subtitle_hjust = reactive({input$subtitle_hjust}),
+			subtitle_hjust = reactive({as.numeric(input$subtitle_hjust)}),
 			subtitle_size = reactive({input$subtitle_size}),
 			subtitle_text_style = reactive({input$subtitle_text_style})
 		))

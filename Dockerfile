@@ -29,7 +29,6 @@ RUN install2.r --error \
     svglite\
     readxl\
     colorspace\
-    smoother\
     shinyBS\
     car\
     latex2exp\

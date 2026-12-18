@@ -1608,35 +1608,57 @@ benchMark = function(m = "", start = NULL){
 	return(Sys.time())
 }
 
-#' Title
-#'
-#' @param x 
-#' @param smooth.window 
-#' @param debug.id 
-#'
-#' @return
-#' @export
-#'
-#' @examples
-smoothLineWithNA = function(x, smooth.window, debug.id = NULL){
-	#browser()
-	if(!is.null(debug.id)){
+smoothLineWithNA = function(x, smooth.window, debug.id = NULL) {
+	if (!is.null(debug.id)) {
 		cat(debug.id, "\n")
 	}
+	
 	appendNA = FALSE
-	if(is.na(last(x))){
+	
+	# Handle trailing NA
+	if (is.na(tail(x, 1))) {
 		appendNA = TRUE
-		x = x[1:(length(x) - 1)]
+		x = x[-length(x)]
 	}
-	if(length(x) > smooth.window){
-		x = smth(x, window = smooth.window)
+	
+	n = length(x)
+	
+	if (n > smooth.window) {
+		# Force odd window size for symmetry
+		if (smooth.window %% 2 == 0) smooth.window = smooth.window + 1
+		
+		half_w = floor(smooth.window / 2)
+		
+		# Replace NA with 0 for summation
+		x0 = ifelse(is.na(x), 0, x)
+		
+		# Indicator for non-NA values
+		valid = !is.na(x)
+		
+		# Cumulative sums
+		cs_x = c(0, cumsum(x0))
+		cs_n = c(0, cumsum(valid))
+		
+		# Window bounds
+		idx = seq_len(n)
+		left = pmax(1, idx - half_w)
+		right = pmin(n, idx + half_w)
+		
+		# Compute sums and counts per window
+		sum_x = cs_x[right + 1] - cs_x[left]
+		cnt_x = cs_n[right + 1] - cs_n[left]
+		
+		# Final smoothed values
+		x = sum_x / cnt_x
 	}
-	if(appendNA){
+	
+	# Re-append NA if needed
+	if (appendNA) {
 		x = c(x, NA)
 	}
+	
 	return(x)
 }
-
 #' Sets the basic common plot themes
 #'
 #' @param plot ggplot object to set the themes for

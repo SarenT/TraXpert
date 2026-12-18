@@ -10,7 +10,7 @@ if(version$major < 4){
 options(java.parameters = "-Xmx4096m")
 
 libs = c("methods", "xml2", "ggplot2", "magrittr", "dplyr", "ggpubr", "RColorBrewer", "udunits2", "sticky", "shiny",
-		 "sortable", "colourpicker", "DT", "svglite", "readxl", "colorspace", "smoother", "shinyBS", "car", "latex2exp")
+		 "sortable", "colourpicker", "DT", "svglite", "readxl", "colorspace", "shinyBS", "car", "latex2exp")
 
 only.install = c("shinyjs", "htmlwidgets", "shinyWidgets")
 
@@ -61,7 +61,7 @@ require(xml2)
 require(ggplot2)
 require(magrittr);require(dplyr);require(ggpubr);require(RColorBrewer);require(udunits2);require(sticky);require(shiny)
 require(sortable);require(DT);require(svglite);require(readxl);require(colorspace)
-require(smoother);require(shinyBS);require(car);require(latex2exp);require(colourpicker)
+require(shinyBS);require(car);require(latex2exp);require(colourpicker)
 
 require(dplyr);require(tidyr);require(purrr);require(rlang);require(viridisLite);require(e1071);require(circular)
 
