@@ -873,14 +873,13 @@ processData = function(dataList, groups, groupings, progress = list(), recalcula
 		progress$init(message = "Processing tracks...", max = length(unique(trajectories$track_global_id)))
 	}
 	if(!release && browse == 1){ browse = browse - 1; browser() } else {browse = browse - 1}
-	tracks = tracks %>% group_by(.dots = paste0("`", c(as.character(groupings$names),# "Part", 
-													   "group_id"#, "group_part_id"
-													   ), "`"))
-	features = features %>% group_by(.dots = paste0("`", c(as.character(groupings$names), "group_id"), "`"))
-	trajectories = trajectories %>% group_by(.dots = paste0("`", c(as.character(groupings$names), 
-																   "group_id", #"group_part_id", 
-																   "track_global_id"), "`"))
-	files = files %>% group_by(.dots = paste0("`", c(as.character(groupings$names), "group_id"), "`"))
+	tracks = tracks %>% group_by(across(all_of(c(as.character(groupings$names), "group_id"))))
+	
+	features = features %>% group_by(across(all_of(c(groupings$names, "group_id"))))
+	
+	trajectories = trajectories %>% group_by(across(all_of(c(groupings$names, "group_id", "track_global_id"))))
+	
+	files = files %>% group_by(across(all_of(c(groupings$names, "group_id"))))
 	
 	if(benchmark) startTime = benchMark("Process data - groupings and global id", startTime)
 	if(!release && browse == 1){ browse = browse - 1; browser() } else {browse = browse - 1}
